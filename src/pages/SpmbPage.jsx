@@ -171,10 +171,10 @@ export default function SpmbPage({ portalConfig }) {
               href={buildWhatsAppLink(
                 portalConfig?.wapanitia || '6281234567890',
                 'Halo Panitia SPMB, saya sudah mendaftar online dengan Nomor Pendaftaran: ' +
-                  hasilDaftar.nopendaftaran +
-                  ' atas nama ' +
-                  hasilDaftar.namalengkap +
-                  '. Mohon info langkah verifikasi selanjutnya.'
+                hasilDaftar.nopendaftaran +
+                ' atas nama ' +
+                hasilDaftar.namalengkap +
+                '. Mohon info langkah verifikasi selanjutnya.'
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -364,7 +364,7 @@ export default function SpmbPage({ portalConfig }) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-teal-800 disabled:opacity-60 transition-all duration-200"
+                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-blue-700 disabled:opacity-60 transition-all duration-200"
                 >
                   <Send className="h-4 w-4" />
                   <span>{submitting ? 'Mengirim Data...' : 'Kirim Pendaftaran SPMB'}</span>
