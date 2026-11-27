@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
 import {
-  Home,
-  LayoutGrid,
-  GraduationCap,
-  SearchCheck,
-  MessageCircle,
-  ShieldCheck,
+  LayoutDashboard,
+  Layers,
+  Users,
+  Megaphone,
+  Settings,
+  LogOut,
+  ArrowLeft,
   Search,
   Bell,
   Menu,
   X,
-  Sparkles,
+  ShieldCheck,
   Phone,
   Globe,
   MapPin,
@@ -18,67 +19,68 @@ import {
 import { buildWhatsAppLink } from '../utils/formatters';
 
 export default function SidebarLayout({
-  activeTab,
-  onChangeTab,
+  activeSubTab,
+  onChangeSubTab,
+  onBackToPublic,
+  onLogout,
+  userEmail,
   portalConfig,
-  globalSearch,
-  onGlobalSearchSubmit,
+  adminSearch,
+  onAdminSearchSubmit,
   children,
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [searchText, setSearchText] = useState(globalSearch || '');
+  const [searchText, setSearchText] = useState(adminSearch || '');
 
   const navItems = [
-    { id: 'beranda', label: 'Beranda', icon: Home },
-    { id: 'mading', label: 'Mading Karya', icon: LayoutGrid },
-    { id: 'spmb', label: 'Info & Daftar SPMB', icon: GraduationCap },
-    { id: 'cekstatus', label: 'Cek Status SPMB', icon: SearchCheck },
-    { id: 'admin', label: 'Panel Admin', icon: ShieldCheck },
+    { id: 'overview', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'karya', label: 'Kelola Karya', icon: Layers },
+    { id: 'spmb', label: 'Pendaftar SPMB', icon: Users },
+    { id: 'pengumuman', label: 'Pengumuman & Komentar', icon: Megaphone },
+    { id: 'pengaturan', label: 'Pengaturan Portal', icon: Settings },
   ];
 
   const waUrl = buildWhatsAppLink(
     portalConfig?.wapanitia || '6281234567890',
-    'Halo Panitia SPMB & Gelar Karya ' +
-      (portalConfig?.namasekolah || 'Sekolah') +
-      ', saya ingin bertanya informasi lebih lanjut.'
+    'Halo Panitia SPMB & Gelar Karya ' + (portalConfig?.namasekolah || 'Sekolah')
   );
 
   function handleSelect(tabId) {
-    onChangeTab(tabId);
+    onChangeSubTab(tabId);
     setDrawerOpen(false);
   }
 
   function handleSearchForm(e) {
     e.preventDefault();
-    if (onGlobalSearchSubmit) {
-      onGlobalSearchSubmit(searchText);
+    if (onAdminSearchSubmit) {
+      onAdminSearchSubmit(searchText);
     }
   }
 
-  const pageTitles = {
-    beranda: {
-      title: portalConfig?.namasekolah || 'Portal Mading & SPMB',
-      subtitle: 'Gelar Karya Siswa & Penerimaan Murid Baru',
+  const subTitles = {
+    overview: {
+      title: 'Dashboard Admin Portal',
+      subtitle: 'Ringkasan aktivitas Mading Digital & SPMB secara real-time',
     },
-    mading: {
-      title: 'Mading Digital Karya Siswa',
-      subtitle: 'Apresiasi kreativitas dan inovasi siswa-siswi',
+    karya: {
+      title: 'Kelola Karya Siswa',
+      subtitle: 'Unggah karya baru dan kelola etalase Mading Digital',
     },
     spmb: {
-      title: 'Informasi & Pendaftaran SPMB',
-      subtitle: 'Sistem Penerimaan Murid Baru Online',
+      title: 'Data Pendaftar SPMB',
+      subtitle: 'Verifikasi berkas calon murid baru dan export data CSV',
     },
-    cekstatus: {
-      title: 'Cek Status Pendaftaran',
-      subtitle: 'Pantau hasil verifikasi berkas SPMB secara mandiri',
+    pengumuman: {
+      title: 'Pengumuman & Moderasi',
+      subtitle: 'Kelola papan pengumuman mading dan komentar pengunjung',
     },
-    admin: {
-      title: 'Panel Admin & Panitia',
-      subtitle: 'Kelola karya siswa, pendaftar SPMB, dan pengumuman',
+    pengaturan: {
+      title: 'Pengaturan Portal Sekolah',
+      subtitle: 'Atur nama sekolah, kontak WhatsApp panitia, dan jadwal SPMB',
     },
   };
 
-  const currentHeader = pageTitles[activeTab] || pageTitles.beranda;
+  const currentHeader = subTitles[activeSubTab] || subTitles.overview;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F7FE] text-slate-800">
@@ -87,29 +89,25 @@ export default function SidebarLayout({
         <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:justify-between border-r border-slate-200/80 bg-white px-4 py-5 shrink-0">
           <div className="space-y-6">
             {/* Brand Logo */}
-            <button
-              type="button"
-              onClick={() => handleSelect('beranda')}
-              className="flex w-full items-center gap-3 rounded-2xl p-1.5 text-left hover:bg-slate-50 transition-colors"
-            >
+            <div className="flex items-center gap-3 p-1.5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-sm">
-                <Sparkles className="h-5 w-5" />
+                <ShieldCheck className="h-5 w-5" />
               </div>
               <div className="min-w-0">
                 <p className="text-sm font-extrabold tracking-tight text-blue-950 leading-tight truncate">
-                  {portalConfig?.namasekolah || 'Portal Sekolah'}
+                  {portalConfig?.namasekolah || 'Panel Admin'}
                 </p>
                 <p className="text-[11px] font-semibold text-slate-400">
-                  Mading &amp; SPMB
+                  Admin Mading &amp; SPMB
                 </p>
               </div>
-            </button>
+            </div>
 
             {/* Menu Vertikal */}
-            <nav className="space-y-1.5" aria-label="Menu Sidebar">
+            <nav className="space-y-1.5" aria-label="Menu Admin">
               {navItems.map((item) => {
                 const Icon = item.icon;
-                const isActive = activeTab === item.id;
+                const isActive = activeSubTab === item.id;
                 return (
                   <button
                     key={item.id}
@@ -128,25 +126,35 @@ export default function SidebarLayout({
                 );
               })}
 
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-emerald-700 hover:bg-emerald-50 transition-colors"
+              <div className="my-2 border-t border-slate-100" />
+
+              <button
+                type="button"
+                onClick={onBackToPublic}
+                className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
               >
-                <MessageCircle className="h-4 w-4 shrink-0" />
-                <span>Chat WA Panitia</span>
-              </a>
+                <ArrowLeft className="h-4 w-4 shrink-0" />
+                <span>Lihat Portal Publik</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onLogout}
+                className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-rose-600 hover:bg-rose-50 transition-colors"
+              >
+                <LogOut className="h-4 w-4 shrink-0" />
+                <span>Keluar</span>
+              </button>
             </nav>
           </div>
 
           {/* Kartu Tagline Bawah Sidebar */}
           <div className="mt-6 rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-indigo-50/70 p-4">
             <p className="text-xs font-extrabold text-blue-900">
-              Berkarya. Berprestasi. Maju.
+              Kelola. Pantau. Layani.
             </p>
             <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
-              Wadah resmi apresiasi karya siswa dan pendaftaran murid baru yang transparan.
+              Dashboard terpusat untuk panitia SPMB dan pengelola Mading Digital sekolah.
             </p>
           </div>
         </aside>
@@ -165,9 +173,9 @@ export default function SidebarLayout({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white">
-                      <Sparkles className="h-4 w-4" />
+                      <ShieldCheck className="h-4 w-4" />
                     </div>
-                    <span className="text-sm font-extrabold text-slate-900">Menu Portal</span>
+                    <span className="text-sm font-extrabold text-slate-900">Menu Admin</span>
                   </div>
                   <button
                     type="button"
@@ -181,7 +189,7 @@ export default function SidebarLayout({
                 <nav className="space-y-1.5">
                   {navItems.map((item) => {
                     const Icon = item.icon;
-                    const isActive = activeTab === item.id;
+                    const isActive = activeSubTab === item.id;
                     return (
                       <button
                         key={item.id}
@@ -199,15 +207,26 @@ export default function SidebarLayout({
                       </button>
                     );
                   })}
-                  <a
-                    href={waUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-emerald-700 hover:bg-emerald-50"
+                  <div className="my-2 border-t border-slate-100" />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDrawerOpen(false);
+                      onBackToPublic();
+                    }}
+                    className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100"
                   >
-                    <MessageCircle className="h-4 w-4" />
-                    <span>Chat WA Panitia</span>
-                  </a>
+                    <ArrowLeft className="h-4 w-4" />
+                    <span>Lihat Portal Publik</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onLogout}
+                    className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-rose-600 hover:bg-rose-50"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span>Keluar</span>
+                  </button>
                 </nav>
               </div>
             </div>
@@ -223,7 +242,7 @@ export default function SidebarLayout({
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(true)}
-                  aria-label="Buka menu navigasi"
+                  aria-label="Buka menu admin"
                   className="lg:hidden rounded-xl border border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-50"
                 >
                   <Menu className="h-5 w-5" />
@@ -238,13 +257,12 @@ export default function SidebarLayout({
                 </div>
               </div>
 
-              {/* Search Global + Aksi Kanan */}
               <div className="flex items-center gap-2 sm:gap-3">
-                <form onSubmit={handleSearchForm} className="relative hidden md:block w-64">
+                <form onSubmit={handleSearchForm} className="relative hidden md:block w-60">
                   <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text"
-                    placeholder="Cari karya siswa..."
+                    placeholder="Cari pendaftar SPMB..."
                     value={searchText}
                     onChange={(e) => setSearchText(e.target.value)}
                     className="w-full rounded-full border border-slate-200 bg-[#F4F7FE] py-2 pl-10 pr-4 text-xs font-medium text-slate-700 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
@@ -253,44 +271,38 @@ export default function SidebarLayout({
 
                 <button
                   type="button"
-                  onClick={() => handleSelect('beranda')}
-                  title="Lihat Pengumuman"
+                  onClick={() => handleSelect('pengumuman')}
+                  title="Pengumuman & Moderasi"
                   className="relative rounded-full border border-slate-200 bg-white p-2 text-slate-600 hover:bg-blue-50 hover:text-blue-700 transition-colors"
                 >
                   <Bell className="h-4 w-4" />
                   <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-rose-500" />
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => handleSelect('admin')}
-                  className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 py-1 pl-1.5 pr-3 hover:bg-blue-50 hover:border-blue-200 transition-colors"
-                >
+                <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 py-1 pl-1.5 pr-3">
                   <div className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
-                    A
+                    {(userEmail || 'A').charAt(0).toUpperCase()}
                   </div>
-                  <span className="hidden sm:inline text-xs font-bold text-slate-700">
-                    Admin
+                  <span className="hidden sm:inline text-xs font-bold text-slate-700 max-w-[140px] truncate">
+                    {userEmail || 'Admin'}
                   </span>
-                </button>
+                </div>
               </div>
             </div>
           </header>
 
           {/* Konten Utama */}
-          <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6">
-            {children}
-          </main>
+          <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6">{children}</main>
         </div>
       </div>
 
-      {/* Footer Biru Solid (Sesuai Referensi EdTech) */}
+      {/* Footer Biru Solid */}
       <footer className="bg-[#0B3B91] text-white px-4 py-4 sm:px-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 text-xs sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-1.5 font-medium text-blue-100">
               <Globe className="h-3.5 w-3.5" />
-              {portalConfig?.namasekolah || 'Portal Mading & SPMB'}
+              {portalConfig?.namasekolah || 'Panel Admin Portal'}
             </span>
             <a
               href={waUrl}
@@ -303,7 +315,7 @@ export default function SidebarLayout({
             </a>
             <span className="inline-flex items-center gap-1.5 text-blue-100">
               <MapPin className="h-3.5 w-3.5" />
-              <span>Akses Responsif HP &amp; Laptop</span>
+              <span>Dashboard Admin EdTech</span>
             </span>
           </div>
           <p className="text-blue-200">
