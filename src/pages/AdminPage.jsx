@@ -437,8 +437,8 @@ export default function AdminPage({ onPortalConfigUpdated }) {
               className={
                 'inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold sm:text-sm transition-all ' +
                 (active
-                  ? 'bg-slate-900 text-white shadow-sm'
-                  : 'border border-stone-200 bg-white text-slate-700 hover:bg-stone-100')
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-blue-50 hover:text-blue-700')
               }
             >
               <Icon className="h-4 w-4" />
