@@ -165,13 +165,13 @@ ZONA ATAS: SPESIFIKASI KEBUTUHAN PRODUK (BLUEPRINT AWAL)
 ZONA BAWAH: MASTER CONTEXT & LOGIKA SISTEM TERKINI (LIVING CONTEXT)
 ================================================================================
 
-- **Status Arsitektur & Lingkungan Aktif:** Terimplementasi dengan desain **Dashboard EdTech Modern (Clean White + Royal Blue)** menggunakan `SidebarLayout.jsx` (Sidebar Kiri + Header Global Search + Mobile Drawer + Footer Biru Solid).
+- **Status Arsitektur & Lingkungan Aktif:** Terimplementasi dengan arsitektur dua tema: **Tampilan Publik** bergaya *Mading Kreatif Hangat* (`#FAF8F5`, `Navbar.jsx`, aksen Teal & Amber) dan **Panel Admin** bergaya *Dashboard EdTech Biru* (`SidebarLayout.jsx` + `AdminPage.jsx`: Sidebar Kiri, Header Search, Hero Banner Biru, 4 Kartu Aksi Cepat, Donut Chart Real-Time, & Panel Samping Kanan).
 - **Skema Kolom Database Terkini:** Mengacu pada Bagian 5 Zona Atas (`karyasiswa`, `komentarkarya`, `pendaftarspmb`, `pengumuman`, `pengaturanportal`), didefinisikan pada `supabase/schema.sql`.
 - **Logika Bisnis & Formula Hitung Berlaku:**
   - Penomoran kode unik sekuensial atomik via PostgreSQL Trigger (`KRY-YYYYMM-XXX` & `SPMB-YYYYMM-XXX`).
   - Search, filter, dan pagination dieksekusi di backend Supabase.
-  - Visualisasi Donut Chart sebaran kategori karya di Beranda dihitung real-time dari Supabase.
+  - Visualisasi Donut Chart sebaran kategori karya di Overview Dashboard Admin dihitung real-time dari Supabase.
   - Client-side in-memory caching aktif untuk perpindahan menu instan.
 - **Log Pembaruan Resmi:**
   - `2026-11-27`: Penyusunan PRD awal & implementasi penuh Portal Mading Digital Gelar Karya Siswa & SPMB.
-  - `2026-11-27`: Transformasi UI seluruh portal (Beranda Publik + Panel Admin) ke gaya **Dashboard EdTech Biru** (`SidebarLayout.jsx`, Hero Banner Biru, 4 Kartu Aksi Cepat, Donut Chart Real-Time, & Panel Samping Kanan).
+  - `2026-11-27`: Pemisahan tema UI: Publik tetap bergaya **Mading Kreatif Hangat**, sedangkan khusus **Panel Admin** menggunakan desain **Dashboard EdTech Biru**.
