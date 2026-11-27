@@ -86,7 +86,7 @@ export default function CekStatusPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-blue-600 py-3 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-60 transition-colors"
+            className="w-full rounded-xl bg-teal-700 py-3 text-sm font-bold text-white hover:bg-teal-800 disabled:opacity-60 transition-colors"
           >
             {loading ? 'Memeriksa Data...' : 'Periksa Status Sekarang'}
           </button>
