@@ -14,14 +14,20 @@ import { KATEGORI_KARYA, getKategoriBadgeStyle } from '../utils/formatters';
 
 const PAGE_SIZE = 9;
 
-export default function MadingPage({ onSelectKarya, refreshSignal }) {
+export default function MadingPage({ onSelectKarya, refreshSignal, initialSearch = '' }) {
   const [kategori, setKategori] = useState('Semua');
-  const [searchInput, setSearchInput] = useState('');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchInput, setSearchInput] = useState(initialSearch);
+  const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [page, setPage] = useState(1);
   const [items, setItems] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setSearchInput(initialSearch);
+    setSearchQuery(initialSearch);
+    setPage(1);
+  }, [initialSearch]);
 
   useEffect(() => {
     fetchKarya(false);
@@ -139,8 +145,8 @@ export default function MadingPage({ onSelectKarya, refreshSignal }) {
               className={
                 'rounded-full px-4 py-1.5 text-xs font-bold transition-all duration-200 sm:text-sm ' +
                 (active
-                  ? 'bg-teal-700 text-white shadow-sm'
-                  : 'border border-stone-200 bg-white text-slate-700 hover:bg-stone-100')
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-blue-50 hover:text-blue-700')
               }
             >
               {kat}
