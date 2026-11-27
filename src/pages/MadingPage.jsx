@@ -145,8 +145,8 @@ export default function MadingPage({ onSelectKarya, refreshSignal, initialSearch
               className={
                 'rounded-full px-4 py-1.5 text-xs font-bold transition-all duration-200 sm:text-sm ' +
                 (active
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-blue-50 hover:text-blue-700')
+                  ? 'bg-teal-700 text-white shadow-sm'
+                  : 'border border-stone-200 bg-white text-slate-700 hover:bg-stone-100')
               }
             >
               {kat}
